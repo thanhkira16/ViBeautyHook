@@ -51,3 +51,5 @@ The example returns post IDs and predicted engagement scores for fold 0. Select 
 
 For the main comparison, see [mean fold scores](reference/model_summary.csv) and [paired contrasts](reference/contrasts.csv). The reference folder also contains the simple baselines, repeated creator holdouts, exact-text sensitivity, grouped CatBoost explanations and creator-style results.
 After extraction, run `python src/verify_models.py` to check every checkpoint against the released predictions.
+
+[Complete public data and model feature dictionary](feature_dictionary.csv)

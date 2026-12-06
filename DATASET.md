@@ -47,3 +47,5 @@ The [cleaning script](src/prepare_public_tables.py) records the transformations 
 ## Attribution and access
 
 Cite the ViBeautyHook manuscript and its dataset release together with Ung and Do, *A Two-Tiered Vietnamese Benchmark Dataset for TikTok Engagement Prediction in the Cosmetics Sector*, RIVF 2025. [Upstream repository](https://github.com/UngHoangLong/A-Two-Tiered-Vietnamese-Benchmark-Dataset-for-TikTok-Engagement-Prediction-in-the-Cosmetics-Sector) · [Upstream paper](https://doi.org/10.1109/RIVF68649.2025.11365035). No separate reuse license is specified for this release.
+
+The [field and feature dictionary](feature_dictionary.csv) lists every column in the five public data tables and all 45 model inputs in the five fold archives. It includes field definitions, missing counts, set membership and zero-based column positions within each array.

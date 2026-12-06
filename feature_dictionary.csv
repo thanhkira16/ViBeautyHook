@@ -1,0 +1,100 @@
+file,array,column_index_0_based,field,storage_dtype_read_by_pandas_or_numpy,rows_per_file,missing_rows,introduced_in_primary_set,description
+data/cleaned/creator_windows.csv.gz,,,creator_id,int64,671,0,,Release-specific creator identifier for grouping posts and windows.
+data/cleaned/creator_windows.csv.gz,,,year_start,int64,671,0,,Calendar year of the source window start.
+data/cleaned/creator_windows.csv.gz,,,month_start,int64,671,0,,Calendar month of the source window start.
+data/cleaned/creator_windows.csv.gz,,,year_end,int64,671,0,,Calendar year of the source window end.
+data/cleaned/creator_windows.csv.gz,,,month_end,int64,671,0,,Calendar month of the source window end.
+data/cleaned/creator_windows.csv.gz,,,total_posts_pr,int64,671,0,,Number of promotional posts in the creator window.
+data/cleaned/creator_windows.csv.gz,,,total_posts_nonpr,int64,671,0,,Number of other posts in the creator window.
+data/cleaned/creator_windows.csv.gz,,,unique_music_pr,int64,671,0,,Count of distinct music identifiers for promotional posts in the window.
+data/cleaned/creator_windows.csv.gz,,,unique_music_nonpr,int64,671,0,,Count of distinct music identifiers for other posts in the window.
+data/cleaned/creator_windows.csv.gz,,,pr_engagement_rate_input,float64,671,0,,"Source engagement rate for promotional posts in the input window, in upstream units."
+data/cleaned/creator_windows.csv.gz,,,pr_post_ratio,float64,671,0,,Source proportion of posts labeled promotional in the input window.
+data/cleaned/creator_windows.csv.gz,,,EngagementRateOnPRPost_target,float64,671,0,,"Upstream creator-window target for promotional engagement rate, retained in upstream units."
+data/cleaned/opening_measurements.csv.gz,,,post_id,int64,20545,0,,Release-specific post identifier for joining tables.
+data/cleaned/opening_measurements.csv.gz,,,hook_person_frame_ratio,float64,20545,0,3,Fraction of valid opening frames with a detected face.
+data/cleaned/opening_measurements.csv.gz,,,hook_motion_score,float64,20545,0,3,"Median mean absolute difference between successive sampled grayscale frames scaled to [0,1]."
+data/cleaned/opening_measurements.csv.gz,,,hook_cut_count,int64,20545,0,3,Count of successive opening frame pairs whose HSV histogram distance exceeds 0.5.
+data/cleaned/opening_measurements.csv.gz,,,hook_audio_energy_mean,float64,20545,20,3,Mean squared amplitude of the 16 kHz mono opening audio.
+data/cleaned/opening_measurements.csv.gz,,,hook_speechiness_proxy,float64,20545,20,3,Fraction of spectral magnitude in the 300 to 3400 Hz band of opening audio; music may contribute.
+data/cleaned/source_posts.csv.gz,,,post_id,int64,22750,0,,Release-specific post identifier for joining tables.
+data/cleaned/source_posts.csv.gz,,,creator_id,int64,22750,0,,Release-specific creator identifier for grouping posts and windows.
+data/cleaned/source_posts.csv.gz,,,posting_month,str,22750,0,,"Calendar year and month of posting, YYYY-MM."
+data/cleaned/source_posts.csv.gz,,,in_evaluation,bool,22750,0,,"Whether this source post belongs to the frozen 20,447-post evaluation cohort."
+data/cleaned/source_posts.csv.gz,,,is_ad,bool,22750,0,,"Source promotional-post indicator, also used in PR-adjusted analyses."
+data/cleaned/source_posts.csv.gz,,,is_pinned,bool,22750,0,,Source pinned-post indicator.
+data/cleaned/source_posts.csv.gz,,,views,int64,22750,0,,Cumulative views at collection.
+data/cleaned/source_posts.csv.gz,,,likes,int64,22750,0,,Cumulative likes at collection.
+data/cleaned/source_posts.csv.gz,,,comments,int64,22750,0,,Cumulative comments at collection.
+data/cleaned/source_posts.csv.gz,,,shares,int64,22750,0,,Cumulative shares at collection.
+data/cleaned/source_posts.csv.gz,,,saves,int64,22750,0,,Cumulative saves at collection.
+data/cleaned/source_posts.csv.gz,,,er,float64,22750,0,,Actions per 100 views at collection: 100 times (likes + comments + shares + saves) divided by views.
+data/cleaned/text_term_counts.csv.gz,,,post_id,int64,775158,0,,Release-specific post identifier for joining tables.
+data/cleaned/text_term_counts.csv.gz,,,channel,str,775158,0,,"Text source: caption, OCR or transcript; stored values are lowercase."
+data/cleaned/text_term_counts.csv.gz,,,term_id,int64,775158,0,,Opaque token identifier shared across channels; retained terms occur in at least five source posts.
+data/cleaned/text_term_counts.csv.gz,,,count,int64,775158,0,,Occurrences of the given term in this post and channel.
+data/posts.csv.gz,,,post_id,int64,20447,0,,Release-specific post identifier for joining tables.
+data/posts.csv.gz,,,creator_id,int64,20447,0,,Release-specific creator identifier for grouping posts and windows.
+data/posts.csv.gz,,,fold,int64,20447,0,,"Held-out creator partition, indexed from 0 to 4."
+data/posts.csv.gz,,,is_ad,bool,20447,0,,"Source promotional-post indicator, also used in PR-adjusted analyses."
+data/posts.csv.gz,,,er,float64,20447,0,,Actions per 100 views at collection: 100 times (likes + comments + shares + saves) divided by views.
+data/posts.csv.gz,,,posting_time_sin,float64,20447,0,1,Sine of posting minute of day on a 1440-minute cycle.
+data/posts.csv.gz,,,posting_time_cos,float64,20447,0,1,Cosine of posting minute of day on a 1440-minute cycle.
+data/posts.csv.gz,,,weekday,int64,20447,0,1,"Day of week at posting, Monday=0 through Sunday=6."
+data/posts.csv.gz,,,weekend,bool,20447,0,1,True for Saturday and Sunday.
+data/posts.csv.gz,,,hours_since_previous_post,float64,20447,76,1,Hours since the most recent strictly earlier observed post by this creator.
+data/posts.csv.gz,,,posts_previous_7d,int64,20447,0,1,Count of this creator's source posts in the seven days strictly preceding posting (left boundary included).
+data/posts.csv.gz,,,word_count_no_emoji_hashtag,int64,20447,0,2,Count of word tokens in the caption after removing hashtags and emoji.
+data/posts.csv.gz,,,hashtag_count,int64,20447,0,2,Number of hashtag occurrences in the caption.
+data/posts.csv.gz,,,emoji_count,int64,20447,0,2,Number of emoji sequences detected in the caption.
+data/posts.csv.gz,,,hook_person_frame_ratio,float64,20447,0,3,Fraction of valid opening frames with a detected face.
+data/posts.csv.gz,,,hook_motion_score,float64,20447,0,3,"Median mean absolute difference between successive sampled grayscale frames scaled to [0,1]."
+data/posts.csv.gz,,,hook_cut_count,int64,20447,0,3,Count of successive opening frame pairs whose HSV histogram distance exceeds 0.5.
+data/posts.csv.gz,,,hook_audio_energy_mean,float64,20447,20,3,Mean squared amplitude of the 16 kHz mono opening audio.
+data/posts.csv.gz,,,hook_speechiness_proxy,float64,20447,20,3,Fraction of spectral magnitude in the 300 to 3400 Hz band of opening audio; music may contribute.
+data/posts.csv.gz,,,combined_overlap,float64,20447,2387,3,Jaccard similarity of token sets in cleaned caption and deduplicated video language; missing when either set is empty.
+data/fold_{0..4}.npz,metadata,0,posting_time_sin,float64,20447,0,1,Sine of posting minute of day on a 1440-minute cycle.
+data/fold_{0..4}.npz,metadata,1,posting_time_cos,float64,20447,0,1,Cosine of posting minute of day on a 1440-minute cycle.
+data/fold_{0..4}.npz,metadata,2,weekday,float64,20447,0,1,"Day of week at posting, Monday=0 through Sunday=6."
+data/fold_{0..4}.npz,metadata,3,weekend,float64,20447,0,1,True for Saturday and Sunday.
+data/fold_{0..4}.npz,metadata,4,hours_since_previous_post,float64,20447,0,1,Hours since the most recent strictly earlier observed post by this creator.
+data/fold_{0..4}.npz,metadata,5,posts_previous_7d,float64,20447,0,1,Count of this creator's source posts in the seven days strictly preceding posting (left boundary included).
+data/fold_{0..4}.npz,caption,0,caption_svd_1,float32,20447,0,2,Training-fold TF-IDF/SVD component 1 for caption words. Axes are fold-specific.
+data/fold_{0..4}.npz,caption,1,caption_svd_2,float32,20447,0,2,Training-fold TF-IDF/SVD component 2 for caption words. Axes are fold-specific.
+data/fold_{0..4}.npz,caption,2,caption_svd_3,float32,20447,0,2,Training-fold TF-IDF/SVD component 3 for caption words. Axes are fold-specific.
+data/fold_{0..4}.npz,caption,3,caption_svd_4,float32,20447,0,2,Training-fold TF-IDF/SVD component 4 for caption words. Axes are fold-specific.
+data/fold_{0..4}.npz,caption,4,caption_svd_5,float32,20447,0,2,Training-fold TF-IDF/SVD component 5 for caption words. Axes are fold-specific.
+data/fold_{0..4}.npz,caption,5,caption_svd_6,float32,20447,0,2,Training-fold TF-IDF/SVD component 6 for caption words. Axes are fold-specific.
+data/fold_{0..4}.npz,caption,6,caption_svd_7,float32,20447,0,2,Training-fold TF-IDF/SVD component 7 for caption words. Axes are fold-specific.
+data/fold_{0..4}.npz,caption,7,caption_svd_8,float32,20447,0,2,Training-fold TF-IDF/SVD component 8 for caption words. Axes are fold-specific.
+data/fold_{0..4}.npz,caption,8,caption_svd_9,float32,20447,0,2,Training-fold TF-IDF/SVD component 9 for caption words. Axes are fold-specific.
+data/fold_{0..4}.npz,caption,9,caption_svd_10,float32,20447,0,2,Training-fold TF-IDF/SVD component 10 for caption words. Axes are fold-specific.
+data/fold_{0..4}.npz,caption,10,hashtag_svd_1,float32,20447,0,2,Training-fold TF-IDF/SVD component 1 for caption hashtags. Axes are fold-specific.
+data/fold_{0..4}.npz,caption,11,hashtag_svd_2,float32,20447,0,2,Training-fold TF-IDF/SVD component 2 for caption hashtags. Axes are fold-specific.
+data/fold_{0..4}.npz,caption,12,hashtag_svd_3,float32,20447,0,2,Training-fold TF-IDF/SVD component 3 for caption hashtags. Axes are fold-specific.
+data/fold_{0..4}.npz,caption,13,hashtag_svd_4,float32,20447,0,2,Training-fold TF-IDF/SVD component 4 for caption hashtags. Axes are fold-specific.
+data/fold_{0..4}.npz,caption,14,hashtag_svd_5,float32,20447,0,2,Training-fold TF-IDF/SVD component 5 for caption hashtags. Axes are fold-specific.
+data/fold_{0..4}.npz,caption,15,hashtag_svd_6,float32,20447,0,2,Training-fold TF-IDF/SVD component 6 for caption hashtags. Axes are fold-specific.
+data/fold_{0..4}.npz,caption,16,hashtag_svd_7,float32,20447,0,2,Training-fold TF-IDF/SVD component 7 for caption hashtags. Axes are fold-specific.
+data/fold_{0..4}.npz,caption,17,hashtag_svd_8,float32,20447,0,2,Training-fold TF-IDF/SVD component 8 for caption hashtags. Axes are fold-specific.
+data/fold_{0..4}.npz,caption,18,hashtag_svd_9,float32,20447,0,2,Training-fold TF-IDF/SVD component 9 for caption hashtags. Axes are fold-specific.
+data/fold_{0..4}.npz,caption,19,hashtag_svd_10,float32,20447,0,2,Training-fold TF-IDF/SVD component 10 for caption hashtags. Axes are fold-specific.
+data/fold_{0..4}.npz,text_counts,0,word_count_no_emoji_hashtag,float64,20447,0,2,Count of word tokens in the caption after removing hashtags and emoji.
+data/fold_{0..4}.npz,text_counts,1,hashtag_count,float64,20447,0,2,Number of hashtag occurrences in the caption.
+data/fold_{0..4}.npz,text_counts,2,emoji_count,float64,20447,0,2,Number of emoji sequences detected in the caption.
+data/fold_{0..4}.npz,visual_hook,0,hook_person_frame_ratio,float32,20447,0,3,Fraction of valid opening frames with a detected face.
+data/fold_{0..4}.npz,visual_hook,1,hook_motion_score,float32,20447,0,3,"Median mean absolute difference between successive sampled grayscale frames scaled to [0,1]."
+data/fold_{0..4}.npz,visual_hook,2,hook_cut_count,float32,20447,0,3,Count of successive opening frame pairs whose HSV histogram distance exceeds 0.5.
+data/fold_{0..4}.npz,audio_hook,0,hook_audio_energy_mean,float32,20447,0,3,Mean squared amplitude of the 16 kHz mono opening audio.
+data/fold_{0..4}.npz,audio_hook,1,hook_speechiness_proxy,float32,20447,0,3,Fraction of spectral magnitude in the 300 to 3400 Hz band of opening audio; music may contribute.
+data/fold_{0..4}.npz,combined,0,combined_1,float64,20447,0,3,Training-fold TF-IDF/SVD component 1 for whole-video deduplicated OCR and transcript. Axes are fold-specific.
+data/fold_{0..4}.npz,combined,1,combined_2,float64,20447,0,3,Training-fold TF-IDF/SVD component 2 for whole-video deduplicated OCR and transcript. Axes are fold-specific.
+data/fold_{0..4}.npz,combined,2,combined_3,float64,20447,0,3,Training-fold TF-IDF/SVD component 3 for whole-video deduplicated OCR and transcript. Axes are fold-specific.
+data/fold_{0..4}.npz,combined,3,combined_4,float64,20447,0,3,Training-fold TF-IDF/SVD component 4 for whole-video deduplicated OCR and transcript. Axes are fold-specific.
+data/fold_{0..4}.npz,combined,4,combined_5,float64,20447,0,3,Training-fold TF-IDF/SVD component 5 for whole-video deduplicated OCR and transcript. Axes are fold-specific.
+data/fold_{0..4}.npz,combined,5,combined_6,float64,20447,0,3,Training-fold TF-IDF/SVD component 6 for whole-video deduplicated OCR and transcript. Axes are fold-specific.
+data/fold_{0..4}.npz,combined,6,combined_7,float64,20447,0,3,Training-fold TF-IDF/SVD component 7 for whole-video deduplicated OCR and transcript. Axes are fold-specific.
+data/fold_{0..4}.npz,combined,7,combined_8,float64,20447,0,3,Training-fold TF-IDF/SVD component 8 for whole-video deduplicated OCR and transcript. Axes are fold-specific.
+data/fold_{0..4}.npz,combined,8,combined_9,float64,20447,0,3,Training-fold TF-IDF/SVD component 9 for whole-video deduplicated OCR and transcript. Axes are fold-specific.
+data/fold_{0..4}.npz,combined,9,combined_10,float64,20447,0,3,Training-fold TF-IDF/SVD component 10 for whole-video deduplicated OCR and transcript. Axes are fold-specific.
+data/fold_{0..4}.npz,overlap,0,combined_overlap,float64,20447,0,3,Jaccard similarity of token sets in cleaned caption and deduplicated video language; missing when either set is empty.
