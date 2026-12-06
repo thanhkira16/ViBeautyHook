@@ -8,10 +8,10 @@ All paths below are relative to the repository root. The gzip files contain UTF-
 
 | File | Unit and size | Contents |
 | --- | --- | --- |
-| [Source posts](data/cleaned/source_posts.csv.gz) | 22,750 posts, 82 creators | Pseudonymous post and creator keys, posting month, evaluation membership, promotional and pinned flags, snapshot views, likes, comments, shares, saves and derived engagement rate. Observed posting months span January 2024 through June 2025. |
-| [Opening measurements](data/cleaned/opening_measurements.csv.gz) | 20,545 posts | Face-frame fraction, motion score, cut count, mean audio energy and speech-band ratio in the first five seconds. The 98 pinned posts with opening records are outside the evaluation cohort. |
-| [Creator windows](data/cleaned/creator_windows.csv.gz) | 671 source windows, 74 creators | Window start and end years/months, promotional and other post counts, distinct music counts by status, input PR engagement rate, input PR post ratio and the source PR engagement-rate target. Ratios/targets retain upstream units. |
-| [Text term counts](data/cleaned/text_term_counts.csv.gz) | 775,158 distinct post/channel/term triples | Sparse counts by caption, OCR and transcript. A shared vocabulary of 7,425 opaque integer IDs supports frequency and overlap analysis across channels. |
+| [Source posts](data/tables/source_posts.csv.gz) | 22,750 posts, 82 creators | Pseudonymous post and creator keys, posting month, evaluation membership, promotional and pinned flags, snapshot views, likes, comments, shares, saves and derived engagement rate. Observed posting months span January 2024 through June 2025. |
+| [Opening measurements](data/tables/opening_measurements.csv.gz) | 20,545 posts | Face-frame fraction, motion score, cut count, mean audio energy and speech-band ratio in the first five seconds. The 98 pinned posts with opening records are outside the evaluation cohort. |
+| [Creator windows](data/tables/creator_windows.csv.gz) | 671 source windows, 74 creators | Window start and end years/months, promotional and other post counts, distinct music counts by status, input PR engagement rate, input PR post ratio and the source PR engagement-rate target. Ratios/targets retain upstream units. |
+| [Text term counts](data/tables/text_term_counts.csv.gz) | 775,158 distinct post/channel/term triples | Sparse counts by caption, OCR and transcript. A shared vocabulary of 7,425 opaque integer IDs supports frequency and overlap analysis across channels. |
 | [Evaluation posts](data/posts.csv.gz) | 20,447 posts, 80 creators | Locked five-fold assignment, engagement rate, PR status, posting cadence, caption statistics, five opening signals and caption-to-video-language overlap. |
 | Fold archives in [data](data/) | Five matrices, one per held-out creator fold | Numeric blocks and training-fold text projections for the published regressions. Use the archive for the selected test fold and preserve the evaluation table row order. |
 
@@ -34,8 +34,8 @@ The public files omit original account handles, platform IDs, direct video URLs,
 ```python
 import pandas as pd
 
-posts = pd.read_csv("data/cleaned/source_posts.csv.gz")
-opening = pd.read_csv("data/cleaned/opening_measurements.csv.gz")
+posts = pd.read_csv("data/tables/source_posts.csv.gz")
+opening = pd.read_csv("data/tables/opening_measurements.csv.gz")
 cohort = posts.loc[posts["in_evaluation"]].merge(
     opening, on="post_id", how="left", validate="one_to_one"
 )

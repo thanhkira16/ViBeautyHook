@@ -2,7 +2,7 @@
 
 ViBeautyHook is a post-level dataset for studying five-second openings and engagement in Vietnamese beauty TikTok videos. It extends the Vietnamese cosmetics benchmark of Hoang-Long Ung and Trong-Hop Do with aligned visual and acoustic measurements, video-language projections, and creator-disjoint evaluation partitions. Version 1.0.0 contains 20,447 distinct posts from 80 creators. The cohort includes 4,716 promotional posts. A reference for the source benchmark is provided below.
 
-The expanded release includes cleaned tables for 22,750 source posts from 82 creators. See the [dataset card](DATASET.md) for the schema, coverage, cleaning rules and joins.
+The expanded release includes tables for 22,750 source posts from 82 creators. See the [dataset card](DATASET.md) for the schema, coverage, cleaning rules and joins.
 
 ## Data
 

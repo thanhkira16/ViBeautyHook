@@ -127,6 +127,6 @@ def main(root, dest):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("workspace", type=Path)
-    p.add_argument("--output", type=Path, default=DATA / "cleaned")
+    p.add_argument("--output", type=Path, default=DATA / "tables")
     args = p.parse_args()
     main(args.workspace, args.output)
