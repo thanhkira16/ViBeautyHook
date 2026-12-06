@@ -27,7 +27,8 @@ GROUPS = {
 }
 PHYSICAL = list(GROUPS)
 SETS = {1: ["metadata"], 2: ["metadata", "caption", "text_counts"]}
-SETS[3] = [*SETS[2], *PHYSICAL, "combined", "overlap"]
+HOOK_BLOCKS = [*PHYSICAL, "combined", "overlap"]  # All four blocks use the first five seconds.
+SETS[3] = [*SETS[2], *HOOK_BLOCKS]
 def target(er, train, label):
     if label == "raw":
         return er, np.nan, np.nan

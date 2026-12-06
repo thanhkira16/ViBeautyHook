@@ -1,14 +1,14 @@
 # [ViBeautyHook](https://github.com/thanhkira16/ViBeautyHook)
 
-ViBeautyHook is a post-level dataset for studying five-second openings and engagement in Vietnamese beauty TikTok videos. It extends the Vietnamese cosmetics benchmark of Hoang-Long Ung and Trong-Hop Do with aligned visual and acoustic measurements, video-language projections, and creator-disjoint evaluation partitions. Version 1.0.0 contains 20,447 distinct posts from 80 creators. The cohort includes 4,716 promotional posts. A reference for the source benchmark is provided below.
+ViBeautyHook is a post-level dataset for studying five-second openings and engagement in Vietnamese beauty TikTok videos. It extends the Vietnamese cosmetics benchmark of Hoang-Long Ung and Trong-Hop Do with aligned visual and acoustic measurements, hook-language projections, and creator-disjoint evaluation partitions. Version 1.0.0 contains 20,447 distinct posts from 80 creators. The cohort includes 4,716 promotional posts. A reference for the source benchmark is provided below.
 
 The expanded release includes tables for 22,750 source posts from 82 creators. See the [dataset card](DATASET.md) for the schema, coverage, cleaning rules and joins.
 
 ## Data
 
 - `data/posts.csv.gz` contains one row per post in matrix order. Post and creator IDs are release-specific integers. The target `er` is 100 times the sum of likes, comments, shares and saves divided by views at collection. Each training partition supplies its own clipping and rescaling thresholds. `is_ad` denotes benchmark promotional status.
-- Numeric fields describe posting time and recent cadence, caption word, hashtag and emoji counts, face-frame fraction, motion, scene changes, mean audio energy, the speech-band spectral ratio and caption-to-video-language Jaccard overlap. See `reference/feature_sets.csv` for the field names and feature-set membership. Missing numeric measurements are retained in the table.
-- `data/fold_0.npz` through `fold_4.npz` contain all posts in table order, transformed using that fold's training creators. Select the archive corresponding to the held-out fold. Each contains seven blocks: metadata, caption, text_counts, visual_hook, audio_hook, combined and overlap. The caption block includes both caption and hashtag projections. The combined block represents deduplicated OCR and transcript text at video scope. Component axes are specific to the training partition.
+- Numeric fields describe posting time and recent cadence, caption word, hashtag and emoji counts, face-frame fraction, motion, scene changes, mean audio energy, the speech-band spectral ratio and caption-to-hook-language Jaccard overlap. See `reference/feature_sets.csv` for the field names and feature-set membership. Missing numeric measurements are retained in the table.
+- `data/fold_0.npz` through `fold_4.npz` contain all posts in table order, transformed using that fold's training creators. Select the archive corresponding to the held-out fold. Each contains seven blocks: metadata, caption, text_counts, visual_hook, audio_hook, combined and overlap. The caption block includes both caption and hashtag projections. The combined block represents deduplicated OCR and transcript text from the first five seconds. Component axes are specific to the training partition.
 - `data/parameters.json` specifies the five learners' archived settings. The nominal cumulative widths are 6, 29 and 45. Fold 0 through 4 each hold out 16 creators.
 
 ## Reproduction
@@ -22,11 +22,11 @@ python src/factorial.py
 python src/commercial.py
 ```
 
-The first command after installation fits all five regressors on all three sets in five fixed folds. The other two analyses refit Ridge and CatBoost with the opening and language blocks varied independently, then repeat these comparisons with promotional status available. Generated scores and predictions appear in `outputs/`. Corresponding archived metrics appear in `reference/`. Paired 95% intervals use 2,000 creator bootstrap samples within folds.
+The first command after installation fits all five regressors on all three sets in five fixed folds. The other two analyses refit Ridge and CatBoost with the visual/acoustic and language blocks of the hook varied independently, then repeat these comparisons with promotional status available. Generated scores and predictions appear in `outputs/`. Corresponding archived metrics appear in `reference/`. Paired 95% intervals use 2,000 creator bootstrap samples within folds.
 
 ## Interpretation and scope
 
-The opening window is [0, 5) seconds. OCR and speech lack timestamps. Recognition accuracy has yet to be measured against independently annotated references. The spectral ratio includes music and background sounds in the speech band. Engagement is observational and depends on exposure. The public release supports refitting and evaluating models on the supplied folds. Learning text projections for different partitions or checking recognition against video requires separate access to source material. The distribution contains derived study features, with raw media, creator handles and verbatim post text omitted.
+Set 3 includes visual, acoustic, OCR and transcript features from the same [0, 5) second hook. OCR and speech lack within-clip timestamps. Recognition accuracy has yet to be measured against independently annotated references. The spectral ratio includes music and background sounds in the speech band. Engagement is observational and depends on exposure. The public release supports refitting and evaluating models on the supplied folds. Learning text projections for different partitions or checking recognition against video requires separate access to source material. The distribution contains derived study features, with raw media, creator handles and verbatim post text omitted.
 
 ## Citation and provenance
 

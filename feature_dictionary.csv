@@ -30,7 +30,7 @@ data/tables/source_posts.csv.gz,,,shares,int64,22750,0,,None,Cumulative shares a
 data/tables/source_posts.csv.gz,,,saves,int64,22750,0,,None,Cumulative saves at collection.
 data/tables/source_posts.csv.gz,,,er,float64,22750,0,,None,Actions per 100 views at collection: 100 times (likes + comments + shares + saves) divided by views.
 data/tables/text_term_counts.csv.gz,,,post_id,int64,775158,0,,None,Release-specific post identifier for joining tables.
-data/tables/text_term_counts.csv.gz,,,channel,str,775158,0,,None,"Text source: caption, OCR or transcript; stored values are lowercase."
+data/tables/text_term_counts.csv.gz,,,channel,str,775158,0,,None,"Text source: post caption, five-second hook OCR or five-second hook transcript; stored values are lowercase."
 data/tables/text_term_counts.csv.gz,,,term_id,int64,775158,0,,None,Opaque token identifier shared across channels; retained terms occur in at least five source posts.
 data/tables/text_term_counts.csv.gz,,,count,int64,775158,0,,None,Occurrences of the given term in this post and channel.
 data/posts.csv.gz,,,post_id,int64,20447,0,,None,Release-specific post identifier for joining tables.
@@ -52,7 +52,7 @@ data/posts.csv.gz,,,hook_motion_score,float64,20447,0,3,Set 3,"Median mean absol
 data/posts.csv.gz,,,hook_cut_count,int64,20447,0,3,Set 3,Count of successive opening frame pairs whose HSV histogram distance exceeds 0.5.
 data/posts.csv.gz,,,hook_audio_energy_mean,float64,20447,20,3,Set 3,Mean squared amplitude of the 16 kHz mono opening audio.
 data/posts.csv.gz,,,hook_speechiness_proxy,float64,20447,20,3,Set 3,Fraction of spectral magnitude in the 300 to 3400 Hz band of opening audio; music may contribute.
-data/posts.csv.gz,,,combined_overlap,float64,20447,2387,3,Set 3,Jaccard similarity of token sets in cleaned caption and deduplicated video language; missing when either set is empty.
+data/posts.csv.gz,,,combined_overlap,float64,20447,2387,3,Set 3,Jaccard similarity of token sets in cleaned caption and deduplicated hook language; missing when either set is empty.
 data/fold_{0..4}.npz,metadata,0,posting_time_sin,float64,20447,0,1,"Set 1, Set 2, Set 3",Sine of posting minute of day on a 1440-minute cycle.
 data/fold_{0..4}.npz,metadata,1,posting_time_cos,float64,20447,0,1,"Set 1, Set 2, Set 3",Cosine of posting minute of day on a 1440-minute cycle.
 data/fold_{0..4}.npz,metadata,2,weekday,float64,20447,0,1,"Set 1, Set 2, Set 3","Day of week at posting, Monday=0 through Sunday=6."
@@ -87,14 +87,14 @@ data/fold_{0..4}.npz,visual_hook,1,hook_motion_score,float32,20447,0,3,Set 3,"Me
 data/fold_{0..4}.npz,visual_hook,2,hook_cut_count,float32,20447,0,3,Set 3,Count of successive opening frame pairs whose HSV histogram distance exceeds 0.5.
 data/fold_{0..4}.npz,audio_hook,0,hook_audio_energy_mean,float32,20447,0,3,Set 3,Mean squared amplitude of the 16 kHz mono opening audio.
 data/fold_{0..4}.npz,audio_hook,1,hook_speechiness_proxy,float32,20447,0,3,Set 3,Fraction of spectral magnitude in the 300 to 3400 Hz band of opening audio; music may contribute.
-data/fold_{0..4}.npz,combined,0,combined_1,float64,20447,0,3,Set 3,Training-fold TF-IDF/SVD component 1 for whole-video deduplicated OCR and transcript. Axes are fold-specific.
-data/fold_{0..4}.npz,combined,1,combined_2,float64,20447,0,3,Set 3,Training-fold TF-IDF/SVD component 2 for whole-video deduplicated OCR and transcript. Axes are fold-specific.
-data/fold_{0..4}.npz,combined,2,combined_3,float64,20447,0,3,Set 3,Training-fold TF-IDF/SVD component 3 for whole-video deduplicated OCR and transcript. Axes are fold-specific.
-data/fold_{0..4}.npz,combined,3,combined_4,float64,20447,0,3,Set 3,Training-fold TF-IDF/SVD component 4 for whole-video deduplicated OCR and transcript. Axes are fold-specific.
-data/fold_{0..4}.npz,combined,4,combined_5,float64,20447,0,3,Set 3,Training-fold TF-IDF/SVD component 5 for whole-video deduplicated OCR and transcript. Axes are fold-specific.
-data/fold_{0..4}.npz,combined,5,combined_6,float64,20447,0,3,Set 3,Training-fold TF-IDF/SVD component 6 for whole-video deduplicated OCR and transcript. Axes are fold-specific.
-data/fold_{0..4}.npz,combined,6,combined_7,float64,20447,0,3,Set 3,Training-fold TF-IDF/SVD component 7 for whole-video deduplicated OCR and transcript. Axes are fold-specific.
-data/fold_{0..4}.npz,combined,7,combined_8,float64,20447,0,3,Set 3,Training-fold TF-IDF/SVD component 8 for whole-video deduplicated OCR and transcript. Axes are fold-specific.
-data/fold_{0..4}.npz,combined,8,combined_9,float64,20447,0,3,Set 3,Training-fold TF-IDF/SVD component 9 for whole-video deduplicated OCR and transcript. Axes are fold-specific.
-data/fold_{0..4}.npz,combined,9,combined_10,float64,20447,0,3,Set 3,Training-fold TF-IDF/SVD component 10 for whole-video deduplicated OCR and transcript. Axes are fold-specific.
-data/fold_{0..4}.npz,overlap,0,combined_overlap,float64,20447,0,3,Set 3,Jaccard similarity of token sets in cleaned caption and deduplicated video language; missing when either set is empty.
+data/fold_{0..4}.npz,combined,0,combined_1,float64,20447,0,3,Set 3,Training-fold TF-IDF/SVD component 1 for five-second hook deduplicated OCR and transcript. Axes are fold-specific.
+data/fold_{0..4}.npz,combined,1,combined_2,float64,20447,0,3,Set 3,Training-fold TF-IDF/SVD component 2 for five-second hook deduplicated OCR and transcript. Axes are fold-specific.
+data/fold_{0..4}.npz,combined,2,combined_3,float64,20447,0,3,Set 3,Training-fold TF-IDF/SVD component 3 for five-second hook deduplicated OCR and transcript. Axes are fold-specific.
+data/fold_{0..4}.npz,combined,3,combined_4,float64,20447,0,3,Set 3,Training-fold TF-IDF/SVD component 4 for five-second hook deduplicated OCR and transcript. Axes are fold-specific.
+data/fold_{0..4}.npz,combined,4,combined_5,float64,20447,0,3,Set 3,Training-fold TF-IDF/SVD component 5 for five-second hook deduplicated OCR and transcript. Axes are fold-specific.
+data/fold_{0..4}.npz,combined,5,combined_6,float64,20447,0,3,Set 3,Training-fold TF-IDF/SVD component 6 for five-second hook deduplicated OCR and transcript. Axes are fold-specific.
+data/fold_{0..4}.npz,combined,6,combined_7,float64,20447,0,3,Set 3,Training-fold TF-IDF/SVD component 7 for five-second hook deduplicated OCR and transcript. Axes are fold-specific.
+data/fold_{0..4}.npz,combined,7,combined_8,float64,20447,0,3,Set 3,Training-fold TF-IDF/SVD component 8 for five-second hook deduplicated OCR and transcript. Axes are fold-specific.
+data/fold_{0..4}.npz,combined,8,combined_9,float64,20447,0,3,Set 3,Training-fold TF-IDF/SVD component 9 for five-second hook deduplicated OCR and transcript. Axes are fold-specific.
+data/fold_{0..4}.npz,combined,9,combined_10,float64,20447,0,3,Set 3,Training-fold TF-IDF/SVD component 10 for five-second hook deduplicated OCR and transcript. Axes are fold-specific.
+data/fold_{0..4}.npz,overlap,0,combined_overlap,float64,20447,0,3,Set 3,Jaccard similarity of token sets in cleaned caption and deduplicated hook language; missing when either set is empty.
