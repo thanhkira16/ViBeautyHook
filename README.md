@@ -31,3 +31,21 @@ The opening window is [0, 5) seconds. OCR and speech lack timestamps. Recognitio
 Study manuscript: Thanh Truong-Cong-Hoang, Minh Vo-Le-Quang, Ha Do-Phuc-Vu and Nga Le-Thi-Thu. *ViBeautyHook: Do the First Five Seconds Help Rank Engagement on Vietnamese Beauty TikTok?*
 
 Original benchmark: Hoang-Long Ung and Trong-Hop Do. *A Two-Tiered Vietnamese Benchmark Dataset for TikTok Engagement Prediction in the Cosmetics Sector*. RIVF 2025. [Paper](https://doi.org/10.1109/RIVF68649.2025.11365035) · [Original repository](https://github.com/UngHoangLong/A-Two-Tiered-Vietnamese-Benchmark-Dataset-for-TikTok-Engagement-Prediction-in-the-Cosmetics-Sector)
+
+## Download fitted models and results
+
+[Release v1.1.0](https://github.com/thanhkira16/ViBeautyHook/releases/tag/v1.1.0) includes two ZIP archives. The model archive contains 75 main fits (five learners, three sets, five folds) and 80 controlled ablation fits (Ridge and CatBoost, four arms, five folds, with and without PR). Each checkpoint records its feature blocks and test fold. Ridge includes its fitted training scaler. The results archive contains pseudonymous out-of-fold predictions for the three studies, fold scores, paired contrasts and the reference tables. The data and partitions are from v1.0.0.
+
+After installing the dependencies above, download and extract the assets from the repository root:
+
+```sh
+gh release download v1.1.0 --repo thanhkira16/ViBeautyHook --pattern "ViBeautyHook-*.zip"
+python -m zipfile -e ViBeautyHook-models.zip .
+python -m zipfile -e ViBeautyHook-results.zip .
+python src/predict.py models/main/ridge-3-fold0.joblib ridge_predictions.csv
+```
+
+The example returns post IDs and predicted engagement scores for fold 0. Select a different checkpoint under `models/main/`, `models/factorial/` or `models/commercial/` to evaluate its held-out rows. The score uses the training fold's engagement-rate scale described in the paper. Inputs are the published numerical feature matrices. Processing a new video requires separately constructing compatible features and text projections. Load joblib files only from a trusted source. The release also includes SHA-256 checksums.
+
+For the main comparison, see [mean fold scores](reference/model_summary.csv) and [paired contrasts](reference/contrasts.csv). The reference folder also contains the simple baselines, repeated creator holdouts, exact-text sensitivity, grouped CatBoost explanations and creator-style results.
+After extraction, run `python src/verify_models.py` to check every checkpoint against the released predictions.

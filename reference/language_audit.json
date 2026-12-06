@@ -1,0 +1,14 @@
+{
+  "videos": 20447,
+  "creators": 80,
+  "unique_video_ids": 20447,
+  "ocr_nonempty": 15149,
+  "transcript_nonempty": 15763,
+  "combined_nonempty": 19033,
+  "identical_nonempty_text_video_rows": 300,
+  "feature_counts": {
+    "metadata": 6,
+    "metadata_text": 29,
+    "metadata_text_hook": 45
+  }
+}

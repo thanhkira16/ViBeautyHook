@@ -4,6 +4,7 @@ import numpy as np
 import pandas as pd
 from threadpoolctl import threadpool_limits
 import features as f
+from checkpoints import fit_checkpoint
 from paired_scores import joint_scores
 
 
@@ -29,9 +30,17 @@ def main():
                 actual=y[test], model=learner
             )
             for arm, blocks in groups.items():
-                x, _ = f.assemble(cache, blocks, train, learner)
-                out[arm] = (
-                    f.model(learner, settings).fit(x[train], y[train]).predict(x[test])
+                out[arm] = fit_checkpoint(
+                    cache,
+                    blocks,
+                    train,
+                    test,
+                    y,
+                    learner,
+                    settings,
+                    "factorial",
+                    arm,
+                    fold,
                 )
             # PR is a descriptive reference with oracle access to annotated commercial status.
             means = (

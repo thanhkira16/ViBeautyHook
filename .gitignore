@@ -1,2 +1,8 @@
 outputs/
 __pycache__/
+
+# Extracted release artifacts and local inference outputs
+/models/
+/results/
+/ViBeautyHook-*.zip
+/ridge_predictions.csv

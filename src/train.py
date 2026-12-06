@@ -5,6 +5,7 @@ from threadpoolctl import threadpool_limits
 import json
 
 import features as f
+from checkpoints import fit_checkpoint
 import numpy as np
 import pandas as pd
 from paired_scores import joint_scores
@@ -28,15 +29,21 @@ def main():
             )
             for arm, groups in f.SETS.items():
                 for model in MODELS:
-                    x, _ = f.assemble(cache, groups, tr, model)
                     key = f"{fold}_{model}_{'ABC'[arm - 1]}"
-                    pred = (
-                        f.model(model, parameters[key]).fit(x[tr], y[tr]).predict(x[te])
+                    pred = fit_checkpoint(
+                        cache,
+                        groups,
+                        tr,
+                        te,
+                        y,
+                        model,
+                        parameters[key],
+                        "main",
+                        arm,
+                        fold,
                     )
                     rows.append(
-                        cohort.iloc[te][
-                            ["creator_id", "fold", "is_ad", "er"]
-                        ]
+                        cohort.iloc[te][["creator_id", "fold", "is_ad", "er"]]
                         .assign(model=model, arm=arm, actual=y[te], prediction=pred)
                         .reset_index()
                     )

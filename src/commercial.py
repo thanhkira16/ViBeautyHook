@@ -4,6 +4,7 @@ import numpy as np
 import pandas as pd
 from threadpoolctl import threadpool_limits
 import features as f
+from checkpoints import fit_checkpoint
 from paired_scores import joint_scores
 
 
@@ -30,9 +31,17 @@ def main():
                 ("language", f.SETS[2] + ["combined", "overlap"]),
                 ("full", f.SETS[3]),
             ]:
-                x, _ = f.assemble(cache, ["commercial"] + blocks, train, learner)
-                q[arm] = (
-                    f.model(learner, params).fit(x[train], y[train]).predict(x[test])
+                q[arm] = fit_checkpoint(
+                    cache,
+                    ["commercial"] + blocks,
+                    train,
+                    test,
+                    y,
+                    learner,
+                    params,
+                    "commercial",
+                    arm,
+                    fold,
                 )
             parts.append(q)
         print("Fold", fold, flush=True)
